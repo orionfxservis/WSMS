@@ -400,28 +400,6 @@
       </div>
     </div>
 
-    <script>
-      window.__wsmsLoadStaticFallback = function () {
-        if (window.__WSMS_MOUNTED__ || window.__wsmsFallbackTriggered) return;
-        window.__wsmsFallbackTriggered = true;
-        var v = '?v=20261202-3';
-        if (!document.querySelector('link[href*="assets/app.css"]')) {
-          var css = document.createElement('link');
-          css.rel = 'stylesheet';
-          css.href = './assets/app.css' + v;
-          document.head.appendChild(css);
-        }
-        var s = document.createElement('script');
-        s.type = 'module';
-        s.src = './assets/app.js' + v;
-        document.body.appendChild(s);
-      };
-      setTimeout(function () {
-        if (!window.__WSMS_MOUNTED__ && document.querySelector('script[src="/src/main.tsx"]')) {
-          window.__wsmsLoadStaticFallback();
-        }
-      }, 1500);
-    </script>
-    <script type="module" src="/src/main.tsx" onerror="window.__wsmsLoadStaticFallback()"></script>
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

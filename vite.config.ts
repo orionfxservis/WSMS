@@ -40,33 +40,6 @@ function copyStaticDirectoriesPlugin(): Plugin {
           fs.copyFileSync(srcFile, path.join(distDir, file));
         }
       }
-
-      // Sync compiled bundle into /assets/app.js & /assets/app.css and mirror dist -> /docs
-      // so GitHub Pages branch deployments (/(root) or /docs) serve the latest build cleanly.
-      const distAssetsDir = path.join(distDir, 'assets');
-      if (fs.existsSync(distAssetsDir)) {
-        const assetEntries = fs.readdirSync(distAssetsDir);
-        const mainJs = assetEntries.find((f) => /^main-.*\.js$/.test(f));
-        const mainCss = assetEntries.find((f) => /^main-.*\.css$/.test(f));
-        if (mainJs) {
-          fs.copyFileSync(
-            path.join(distAssetsDir, mainJs),
-            path.resolve(__dirname, 'assets', 'app.js')
-          );
-        }
-        if (mainCss) {
-          fs.copyFileSync(
-            path.join(distAssetsDir, mainCss),
-            path.resolve(__dirname, 'assets', 'app.css')
-          );
-        }
-      }
-
-      const docsDir = path.resolve(__dirname, 'docs');
-      if (fs.existsSync(docsDir)) {
-        fs.rmSync(docsDir, { recursive: true, force: true });
-      }
-      copyRecursive(distDir, docsDir);
     },
   };
 }

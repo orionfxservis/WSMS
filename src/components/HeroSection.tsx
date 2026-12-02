@@ -1,7 +1,8 @@
 import React from 'react';
 import { AuthCard } from './AuthCard';
 import { UserRole } from '../types';
-import { CheckCircle2, Shield, Activity, Truck, Smartphone, ChevronRight } from 'lucide-react';
+import { CheckCircle2, Smartphone, ChevronRight } from 'lucide-react';
+import { useSiteContent } from '../context/SiteContentContext';
 
 interface HeroSectionProps {
   onSuccessLogin: (role: UserRole, email: string) => void;
@@ -14,10 +15,16 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   onExploreFeatures,
   onOpenFieldHub,
 }) => {
+  const { content } = useSiteContent();
+  const { hero, theme } = content;
+
   return (
     <section
       id="hero"
-      className="relative min-h-screen pt-28 pb-16 lg:pt-36 lg:pb-24 overflow-hidden bg-gradient-to-b from-[#007bdb] via-[#006bbd] to-[#005299] text-white flex items-center"
+      className="relative min-h-screen pt-28 pb-16 lg:pt-36 lg:pb-24 overflow-hidden text-white flex items-center"
+      style={{
+        background: `linear-gradient(to bottom, ${theme.headerBg || '#007bdb'}, #006bbd, #005299)`,
+      }}
       aria-labelledby="hero-heading"
     >
       {/* Decorative Water Glow Background Elements - Hardware-accelerated radial gradients */}
@@ -43,7 +50,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             {/* Live Operational Status Tag */}
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-xs border border-white/25 text-white text-xs font-semibold shadow-xs">
               <span className="w-2 h-2 rounded-full bg-[#70e0a1] animate-pulse" />
-              <span>Next-Gen WSMS v3.2 · Real-Time Sindh Fleet Telemetry</span>
+              <span>{hero.statusPill}</span>
             </div>
 
             <div className="space-y-3">
@@ -51,39 +58,33 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 id="hero-heading"
                 className="text-3xl sm:text-4xl md:text-5xl lg:text-[2.75rem] xl:text-5xl font-extrabold tracking-tight leading-[1.18] text-white"
               >
-                Mineral Water Supply <br className="hidden sm:inline" />
+                {hero.headlineTop} <br className="hidden sm:inline" />
                 <span className="text-white drop-shadow-xs">
-                  Management Software in Pakistan
+                  {hero.headlineHighlight}
                 </span>
               </h1>
 
               <p className="text-base sm:text-lg md:text-xl font-bold text-blue-100 max-w-2xl mx-auto lg:mx-0 leading-snug">
-                Complete Business Management Software for Water Suppliers, Distributors & 19-Litre Canes Delivery Businesses
+                {hero.subheadline}
               </p>
             </div>
 
             <p className="text-sm sm:text-base text-blue-50 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
-              Manage your Mineral Water Supply Business with WSMS, a practical business management solution developed by Orion Fx for Suppliers & Distributors across Pakistan. Organize Customer Accounts, Daily Water Canes Filling Records, Delivery Operations, Reusable 19-litre Canes Inventory, Invoices, Payments & Business Expenses from one centralized platform. Improve Daily Record-Keeping, Monitor Operational Costs & Manage your Water Distribution Business more efficiently.
+              {hero.description}
             </p>
 
             <p className="text-sm sm:text-base font-bold text-[#70e0a1] max-w-2xl mx-auto lg:mx-0 tracking-wide">
-              Manage Your Water Business Smarter with WSMS
+              {hero.highlightTagline}
             </p>
 
             {/* Core Pill-free Feature Highlights */}
             <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 sm:gap-6 pt-2 text-xs sm:text-sm text-blue-100">
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-[#70e0a1] shrink-0" aria-hidden="true" />
-                <span>Real-Time Can Tracking</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-[#70e0a1] shrink-0" aria-hidden="true" />
-                <span>Cloud-Based Station Ledger</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-[#70e0a1] shrink-0" aria-hidden="true" />
-                <span>Driver Mobile Dispatch</span>
-              </div>
+              {hero.bullets.map((bullet, idx) => (
+                <div key={idx} className="flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-[#70e0a1] shrink-0" aria-hidden="true" />
+                  <span>{bullet}</span>
+                </div>
+              ))}
             </div>
 
             {/* CTA Action Buttons */}
@@ -95,7 +96,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 aria-label="Open Labour and Supplier Field Hub"
               >
                 <Smartphone className="w-4 h-4 text-slate-900" aria-hidden="true" />
-                <span>Labour & Supplier Mobile Hub</span>
+                <span>{hero.primaryCtaLabel}</span>
                 <ChevronRight className="w-4 h-4" aria-hidden="true" />
               </button>
 
@@ -104,24 +105,24 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 onClick={onExploreFeatures}
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl font-semibold text-white bg-white/15 hover:bg-white/25 border border-white/30 transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-white"
               >
-                <span>Explore All Features</span>
+                <span>{hero.secondaryCtaLabel}</span>
               </button>
             </div>
 
             {/* Live Operational Metrics Counter */}
             <div className="pt-4 border-t border-white/20 grid grid-cols-3 gap-4 max-w-lg mx-auto lg:mx-0 text-left">
-              <div>
-                <span className="block text-xl sm:text-2xl font-extrabold text-white">8,500+</span>
-                <span className="text-[11px] sm:text-xs text-blue-100">Cans Circulating</span>
-              </div>
-              <div>
-                <span className="block text-xl sm:text-2xl font-extrabold text-[#70e0a1]">99.8%</span>
-                <span className="text-[11px] sm:text-xs text-blue-100">Delivery Accuracy</span>
-              </div>
-              <div>
-                <span className="block text-xl sm:text-2xl font-extrabold text-white">Zero</span>
-                <span className="text-[11px] sm:text-xs text-blue-100">Can Deposit Loss</span>
-              </div>
+              {hero.metrics.map((metric, idx) => (
+                <div key={idx}>
+                  <span
+                    className={`block text-xl sm:text-2xl font-extrabold ${
+                      metric.highlight ? 'text-[#70e0a1]' : 'text-white'
+                    }`}
+                  >
+                    {metric.value}
+                  </span>
+                  <span className="text-[11px] sm:text-xs text-blue-100">{metric.label}</span>
+                </div>
+              ))}
             </div>
           </div>
 

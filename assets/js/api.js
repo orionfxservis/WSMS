@@ -9,6 +9,10 @@ const API_BASE = getApiBase();
 
 // API Request function - builds URLs in format: /wsms/api/${endpoint}?action=${action}
 async function apiRequest(endpoint, action, data = {}) {
+    if (typeof localStorage !== 'undefined' && localStorage.getItem('wsms_demo_mode') === 'true') {
+        throw new Error('Demo mode: stored in Chrome localStorage only');
+    }
+
     // Build URL: /wsms/api/${endpoint}?action=${action}
     const url = API_BASE + `${endpoint}?action=${action}`;
     
@@ -119,6 +123,10 @@ async function apiRequest(endpoint, action, data = {}) {
 
 // Generic API call function
 async function apiCall(endpoint, method = 'GET', data = null) {
+    if (typeof localStorage !== 'undefined' && localStorage.getItem('wsms_demo_mode') === 'true') {
+        throw new Error('Demo mode: stored in Chrome localStorage only');
+    }
+
     const options = {
         method: method,
         headers: {

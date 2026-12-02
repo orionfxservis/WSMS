@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Menu, X, Smartphone, ShieldCheck, Droplet, ArrowRight } from 'lucide-react';
 import { AppViewMode } from '../types';
+import { useSiteContent } from '../context/SiteContentContext';
 
 interface NavbarProps {
   activeView: AppViewMode;
@@ -15,6 +16,8 @@ export const Navbar: React.FC<NavbarProps> = ({
   onOpenAuth,
   onToggleA11y,
 }) => {
+  const { content } = useSiteContent();
+  const { navbar, theme } = content;
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const scrolledRef = useRef(false);
@@ -119,9 +122,10 @@ export const Navbar: React.FC<NavbarProps> = ({
       </a>
 
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-200 bg-[#007bdb] ${
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-200 ${
           scrolled ? 'shadow-md shadow-blue-900/20 py-2.5' : 'py-3'
         }`}
+        style={{ backgroundColor: theme.headerBg || '#007bdb' }}
         role="banner"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -151,14 +155,16 @@ export const Navbar: React.FC<NavbarProps> = ({
               <div className="flex flex-col">
                 <div className="flex items-center gap-1.5">
                   <span className="font-extrabold text-2xl tracking-tight text-white leading-none">
-                    WSMS
+                    {navbar.brandName}
                   </span>
-                  <span className="text-[10px] font-bold tracking-wider uppercase text-blue-100 bg-white/20 px-1.5 py-0.5 rounded">
-                    Portal
-                  </span>
+                  {navbar.brandTag && (
+                    <span className="text-[10px] font-bold tracking-wider uppercase text-blue-100 bg-white/20 px-1.5 py-0.5 rounded">
+                      {navbar.brandTag}
+                    </span>
+                  )}
                 </div>
                 <span className="text-[11px] text-blue-100 hidden sm:inline-block leading-tight font-medium">
-                  Water Supply Management System
+                  {navbar.brandSubtitle}
                 </span>
               </div>
             </a>
@@ -179,7 +185,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   activeView === 'landing' ? 'text-white underline underline-offset-4' : 'text-white/90 hover:text-white'
                 }`}
               >
-                Overview
+                {navbar.links.overview}
               </button>
 
               {/* 2. Field Hub */}
@@ -198,7 +204,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 title="Open mobile inventory & delivery operations portal"
               >
                 <Smartphone className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Field Hub</span>
+                <span>{navbar.links.fieldHub}</span>
               </button>
 
               {/* 4. Features */}
@@ -207,7 +213,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 onClick={() => scrollToSection('features')}
                 className="text-sm font-semibold text-white/90 hover:text-white transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded px-2 py-1"
               >
-                Features
+                {navbar.links.features}
               </button>
 
               {/* 5. Live Demo */}
@@ -216,7 +222,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 onClick={() => scrollToSection('demo')}
                 className="text-sm font-semibold text-white/90 hover:text-white transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded px-2 py-1"
               >
-                Live Demo
+                {navbar.links.demo}
               </button>
 
               {/* 6. About */}
@@ -225,7 +231,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 onClick={() => scrollToSection('about')}
                 className="text-sm font-semibold text-white/90 hover:text-white transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded px-2 py-1"
               >
-                About
+                {navbar.links.about}
               </button>
 
               {/* 7. Contact */}
@@ -234,7 +240,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 onClick={() => scrollToSection('contact')}
                 className="text-sm font-semibold text-white/90 hover:text-white transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded px-2 py-1"
               >
-                Contact
+                {navbar.links.contact}
               </button>
             </nav>
 
@@ -256,7 +262,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 className="inline-flex items-center gap-2 bg-white text-[#007bdb] hover:bg-blue-50 text-sm font-bold px-4 py-1.5 rounded-full shadow-sm hover:shadow-md transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
                 aria-label="Get Started or Sign In to WSMS"
               >
-                <span>Get Started</span>
+                <span>{navbar.ctaLabel}</span>
                 <ArrowRight className="w-4 h-4 text-[#007bdb]" aria-hidden="true" />
               </button>
             </div>

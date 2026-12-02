@@ -167,7 +167,7 @@
 
         <button type="button" id="adminLoginBtn" class="btn">Sign in</button>
         <button type="button" id="fillDemoBtn" class="btn" style="background:#1e293b;border:1px solid #334155;color:#93c5fd;margin-top:10px;font-size:13px;padding:10px;">
-          🔑 Fill Superadmin Demo (admin@wsms.pk)
+          🔑 Fill Superadmin Demo (wsms@orionfx.net)
         </button>
 
         <div id="err" class="err"></div>
@@ -296,7 +296,7 @@
           }, 400);
           return;
         } else {
-          showError("Invalid credentials. Try admin@wsms.pk / SuperAdmin2026!");
+          showError("Invalid credentials. Try wsms@orionfx.net / SuperAdmin2026!");
           loginBtn.disabled = false;
           loginBtn.textContent = "Sign in";
         }
@@ -408,7 +408,7 @@
     const fillDemoBtn = document.getElementById("fillDemoBtn");
     if (fillDemoBtn) {
       fillDemoBtn.addEventListener("click", () => {
-        emailInput.value = "admin@wsms.pk";
+        emailInput.value = "wsms@orionfx.net";
         passwordInput.value = "SuperAdmin2026!";
         hideError();
       });

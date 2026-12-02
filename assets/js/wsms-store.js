@@ -98,8 +98,8 @@
     getDefaults: () => JSON.parse(JSON.stringify(DEFAULT_DATA))
   };
 
-  // Pre-seed storage if not already seeded or update with defaults
-  if (typeof localStorage !== 'undefined') {
+  // Pre-seed storage only if not already seeded so Chrome demo entries persist until signout
+  if (typeof localStorage !== 'undefined' && !localStorage.getItem(STORAGE_KEY)) {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_DATA));
   }
 })();

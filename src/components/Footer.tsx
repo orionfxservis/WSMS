@@ -1,7 +1,10 @@
 import React, { useState } from 'react';
-import { Droplet, ShieldCheck, Heart, ArrowUp, FileText, CheckCircle2, ExternalLink } from 'lucide-react';
+import { ArrowUp, FileText, ExternalLink } from 'lucide-react';
+import { useSiteContent } from '../context/SiteContentContext';
 
 export const Footer: React.FC = () => {
+  const { content } = useSiteContent();
+  const { footer } = content;
   const [modalLegalTitle, setModalLegalTitle] = useState<string | null>(null);
 
   const legalDocuments: Record<string, string> = {
@@ -86,25 +89,25 @@ SECTION 9. CONTACT: Orion Fx Support.`,
                   onError={(e) => { (e.target as HTMLImageElement).src = './assets/img/logo.png'; }}
                 />
               </div>
-              <span className="text-xl font-bold text-white tracking-tight">WSMS</span>
+              <span className="text-xl font-bold text-white tracking-tight">{footer.brandName}</span>
             </div>
 
             <p className="text-sm text-slate-400 max-w-sm leading-relaxed">
-              Water Supply Management System — modern CRM and real-time inventory management for commercial drinking water distributors and filling plants across Pakistan.
+              {footer.description}
             </p>
 
             <div className="text-xs text-slate-300 space-y-1 pt-1">
-              <div><strong className="text-white">Official Contact & Support:</strong> info@orionfx.net · +92 (308) 213-5367</div>
-              <div><strong className="text-white">Headquarters:</strong> Shahrah-e-Faisal, Karachi, Sindh, Pakistan</div>
+              <div><strong className="text-white">Official Contact &amp; Support:</strong> {footer.contactSummary}</div>
+              <div><strong className="text-white">Headquarters:</strong> {footer.headquartersLine}</div>
             </div>
 
             <div className="flex items-center gap-3 text-xs text-sky-400 pt-1">
               <span className="flex items-center gap-1.5">
                 <span className="w-2 h-2 rounded-full bg-emerald-400" />
-                <span>Sindh Regional Node Operational</span>
+                <span>{footer.nodeStatusText}</span>
               </span>
               <span>·</span>
-              <span>WCAG 2.1 AA Compliant</span>
+              <span>{footer.accessibilityBadge}</span>
             </div>
           </div>
 
@@ -134,12 +137,12 @@ SECTION 9. CONTACT: Orion Fx Support.`,
               </li>
               <li>
                 <a
-                  href="./admin/index.html"
+                  href="./super.html"
                   className="text-sky-400 hover:text-sky-300 font-semibold flex items-center gap-1.5 transition-colors"
-                  title="WSMS Super Admin Portal"
+                  title="WSMS Super Portal"
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-sky-400" />
-                  Super Admin Portal
+                  {footer.superLinkLabel}
                 </a>
               </li>
             </ul>
@@ -182,14 +185,14 @@ SECTION 9. CONTACT: Orion Fx Support.`,
                 </div>
                 <ExternalLink className="w-3 h-3 text-slate-600 group-hover:text-sky-300 transition-colors" />
               </a>
-              <span className="text-xs text-slate-500 pt-1">Sindh SFA Standards Compliant</span>
+              <span className="text-xs text-slate-500 pt-1">{footer.complianceBadge}</span>
             </div>
           </div>
         </div>
 
         {/* Bottom Bar with Copyright & Back to Top */}
         <div className="pt-8 border-t border-slate-900/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
-          <p>© 2025 Water Supply Management System. All rights reserved.</p>
+          <p>{footer.copyrightText}</p>
 
           <button
             type="button"

@@ -1,7 +1,18 @@
 import React from 'react';
-import { ShieldCheck, HeartHandshake, Sparkles, Award, Globe, Users, CheckCircle2 } from 'lucide-react';
+import { HeartHandshake, Sparkles, Globe } from 'lucide-react';
+import { useSiteContent } from '../context/SiteContentContext';
+
+const TAG_COLORS: Record<'blue' | 'emerald' | 'indigo' | 'amber', string> = {
+  blue: 'text-[#0077cc]',
+  emerald: 'text-emerald-600',
+  indigo: 'text-indigo-600',
+  amber: 'text-amber-600',
+};
 
 export const AboutSection: React.FC = () => {
+  const { content } = useSiteContent();
+  const { aboutSection } = content;
+
   return (
     <section
       id="about"
@@ -13,18 +24,18 @@ export const AboutSection: React.FC = () => {
         <div className="text-center max-w-3xl mx-auto mb-14 space-y-3">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 text-[#0077cc] text-xs font-bold tracking-wide uppercase border border-blue-200">
             <HeartHandshake className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>Developed by Orion Fx</span>
+            <span>{aboutSection.badge}</span>
           </div>
 
           <h2
             id="about-heading"
             className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#222222] tracking-tight"
           >
-            About WSMS – Water Supply Management Software in Pakistan
+            {aboutSection.heading}
           </h2>
 
           <p className="text-base text-[#666666] leading-relaxed">
-            WSMS (Water Supply Management System) is a Business Management Solution Developed by Orion Fx to help Mineral Water Suppliers & Distributors across Pakistan manage their daily operations more efficiently. From Customer Accounts & Water Canes Delivery Records to reusable 19-litre Canes Inventory, Filling Records, Invoicing, Payments & Expense tracking, WSMS brings essential business activities together in one organized system. Its practical approach helps Water Supply Businesses improve record accuracy, monitor costs & simplify routine operations.
+            {aboutSection.description}
           </p>
         </div>
 
@@ -37,9 +48,9 @@ export const AboutSection: React.FC = () => {
             <div className="w-12 h-12 rounded-xl bg-white/20 backdrop-blur-xs flex items-center justify-center text-white border border-white/30">
               <Sparkles className="w-6 h-6" />
             </div>
-            <h3 className="text-2xl font-black">Our Mission</h3>
+            <h3 className="text-2xl font-black">{aboutSection.missionTitle}</h3>
             <p className="text-blue-50 text-sm sm:text-base leading-relaxed">
-              Our mission is to make Water Supply Business Management simpler and more efficient by providing practical digital tools for Pakistani Suppliers & Distributors. WSMS helps businesses organize customer relationships, track deliveries and reusable Water Canes, Maintain Financial Records & reduce losses caused by inaccurate can deposits or incomplete transaction records.
+              {aboutSection.missionText}
             </p>
           </div>
 
@@ -47,9 +58,9 @@ export const AboutSection: React.FC = () => {
             <div className="w-12 h-12 rounded-xl bg-blue-50 flex items-center justify-center text-[#0077cc]">
               <Globe className="w-6 h-6" />
             </div>
-            <h3 className="text-2xl font-black text-[#222222]">Our Vision</h3>
+            <h3 className="text-2xl font-black text-[#222222]">{aboutSection.visionTitle}</h3>
             <p className="text-[#666666] text-sm sm:text-base leading-relaxed">
-              Our vision is to support the digital growth of Pakistan’s Mineral Water Distribution industry by making effective Business Management Software accessible to Suppliers & Distributors of different sizes. Through continuous improvement, user-friendly features & reliable operational tools, WSMS aims to help Water Supply Businesses improve accountability, manage resources & deliver better customer service.
+              {aboutSection.visionText}
             </p>
           </div>
         </div>
@@ -57,41 +68,24 @@ export const AboutSection: React.FC = () => {
         {/* Core Values 4-Grid */}
         <div>
           <h3 className="text-2xl font-bold text-center text-slate-900 mb-8">
-            Principles That Guide Every Line of Code
+            {aboutSection.valuesHeading}
           </h3>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div className="bg-white border border-slate-200/80 rounded-xl p-6 shadow-xs hover:border-sky-300 transition-colors space-y-2">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#0077cc]">Reliability</span>
-              <h4 className="text-base font-bold text-slate-900">Field-Tested Uptime</h4>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                99.9% uptime architecture designed to work seamlessly even in areas with spotty mobile network connectivity.
-              </p>
-            </div>
-
-            <div className="bg-white border border-slate-200/80 rounded-xl p-6 shadow-xs hover:border-sky-300 transition-colors space-y-2">
-              <span className="text-xs font-bold uppercase tracking-wider text-emerald-600">Integrity</span>
-              <h4 className="text-base font-bold text-slate-900">Multi-Tenant Security</h4>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                Customer billing and supply ledgers are isolated and encrypted with bank-grade 256-bit SSL protocols.
-              </p>
-            </div>
-
-            <div className="bg-white border border-slate-200/80 rounded-xl p-6 shadow-xs hover:border-sky-300 transition-colors space-y-2">
-              <span className="text-xs font-bold uppercase tracking-wider text-indigo-600">Simplicity</span>
-              <h4 className="text-base font-bold text-slate-900">Designed for Labour</h4>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                Zero training required. Big tap targets, straightforward numbers, and instant WhatsApp receipts for customers.
-              </p>
-            </div>
-
-            <div className="bg-white border border-slate-200/80 rounded-xl p-6 shadow-xs hover:border-sky-300 transition-colors space-y-2">
-              <span className="text-xs font-bold uppercase tracking-wider text-amber-600">Compliance</span>
-              <h4 className="text-base font-bold text-slate-900">Regulatory Standards</h4>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                Fully compliant with Sindh Food Authority water quality logs, TDS records, and local provincial tax regulations.
-              </p>
-            </div>
+            {aboutSection.values.map((val, idx) => (
+              <div
+                key={idx}
+                className="bg-white border border-slate-200/80 rounded-xl p-6 shadow-xs hover:border-sky-300 transition-colors space-y-2"
+              >
+                <span className={`text-xs font-bold uppercase tracking-wider ${TAG_COLORS[val.tagColor] || 'text-[#0077cc]'}`}>
+                  {val.tag}
+                </span>
+                <h4 className="text-base font-bold text-slate-900">{val.title}</h4>
+                <p className="text-xs text-slate-600 leading-relaxed">
+                  {val.description}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
       </div>

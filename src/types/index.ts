@@ -1,4 +1,4 @@
-export type UserRole = 'supplier' | 'filling_station' | 'labour' | 'customer';
+export type UserRole = 'supplier' | 'filling_station' | 'labour' | 'customer' | 'super_admin';
 
 export type AppViewMode = 'landing' | 'dashboard' | 'field-hub';
 
@@ -55,7 +55,7 @@ export interface DashboardNotification {
   subtitle: string;
   time: string;
   tag: string;
-  type: 'supply' | 'finance' | 'inventory' | 'alert';
+  type: 'supply' | 'finance' | 'inventory' | 'alert' | 'quality';
 }
 
 export interface TravelStop {

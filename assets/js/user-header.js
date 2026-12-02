@@ -78,6 +78,41 @@
         this.src = fallbackLogo;
       };
     }
+
+    // Show Super Studio link in header when Super Admin session is active
+    const isSuperAdmin =
+      localStorage.getItem('wsms_super_session_v1') === 'active' ||
+      localStorage.getItem('userRole') === 'super_admin';
+    const isDemoMode = localStorage.getItem('wsms_demo_mode') === 'true';
+    const headerRight = document.querySelector('.header-right');
+    const existingSuperLink = document.getElementById('wsmsSuperStudioLink');
+    const existingDemoBadge = document.getElementById('wsmsDemoModeBadge');
+
+    if (isSuperAdmin && headerRight && !existingSuperLink) {
+      const superHref = isPagesDir ? '../super.html' : './super.html';
+      const superLink = document.createElement('a');
+      superLink.id = 'wsmsSuperStudioLink';
+      superLink.href = superHref;
+      superLink.textContent = 'Super Studio';
+      superLink.title = 'Open WSMS Super Control Studio to edit pages and sections';
+      superLink.style.cssText =
+        'background:#0f172a;color:#fcd34d;border:1px solid rgba(252,211,77,0.45);padding:5px 10px;border-radius:999px;font-size:11px;font-weight:700;text-decoration:none;white-space:nowrap;display:inline-flex;align-items:center;gap:4px;';
+      headerRight.insertBefore(superLink, headerRight.firstChild);
+    } else if (!isSuperAdmin && existingSuperLink) {
+      existingSuperLink.remove();
+    }
+
+    if (isDemoMode && headerRight && !existingDemoBadge) {
+      const demoBadge = document.createElement('span');
+      demoBadge.id = 'wsmsDemoModeBadge';
+      demoBadge.textContent = 'Demo · Clears on Logout';
+      demoBadge.title = 'Temporary Chrome sandbox data — all dummy entries are removed when you click Logout';
+      demoBadge.style.cssText =
+        'background:#ecfdf5;color:#065f46;border:1px solid #6ee7b7;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap;display:inline-flex;align-items:center;gap:4px;';
+      headerRight.insertBefore(demoBadge, headerRight.firstChild);
+    } else if (!isDemoMode && existingDemoBadge) {
+      existingDemoBadge.remove();
+    }
   }
 
   /**

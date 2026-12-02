@@ -13,7 +13,8 @@
         // If hosted on username.github.io/repo/
         var isGitHubPages = window.location.hostname.endsWith('github.io');
         var base = window.location.origin + (isGitHubPages && repo ? '/' + repo + '/' : '/');
-        window.location.replace(base + 'index.html' + window.location.search + window.location.hash);
+        var target = path.toLowerCase().includes('super') ? 'super.html' : 'index.html';
+        window.location.replace(base + target + window.location.search + window.location.hash);
       })();
     </script>
   </head>

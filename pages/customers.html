@@ -360,6 +360,20 @@ const FALLBACK_ITEMS = [
 ];
 
 async function apiCall(endpoint, method='GET', data=null){
+  if (typeof localStorage !== 'undefined' && localStorage.getItem('wsms_demo_mode') === 'true') {
+    if (endpoint.includes('customers.php?action=list')) {
+      try {
+        const saved = localStorage.getItem('wsms_demo_customers');
+        if (saved) return { success: true, data: JSON.parse(saved) };
+      } catch (e) {}
+      return { success: true, data: FALLBACK_CUSTOMERS };
+    }
+    if (endpoint.includes('inventory.php?action=listItems')) {
+      return { success: true, data: FALLBACK_ITEMS };
+    }
+    return { success: true, data: [] };
+  }
+
   try {
     const opts = { method, headers: {'Content-Type':'application/json'}, credentials:'include' };
     if(data) opts.body = JSON.stringify(data);
@@ -371,6 +385,10 @@ async function apiCall(endpoint, method='GET', data=null){
     console.warn('API Call fallback active for:', endpoint, error);
     // Return mock fallback for customers list
     if (endpoint.includes('customers.php?action=list')) {
+      try {
+        const saved = localStorage.getItem('wsms_demo_customers');
+        if (saved) return { success: true, data: JSON.parse(saved) };
+      } catch (e) {}
       return { success: true, data: FALLBACK_CUSTOMERS };
     }
     if (endpoint.includes('inventory.php?action=listItems')) {
@@ -668,6 +686,9 @@ async function deleteCustomer(customerId) {
   try {
     allCustomers = allCustomers.filter(c => c.id != customerId);
     fullCustomers = fullCustomers.filter(c => c.id != customerId);
+    try {
+      localStorage.setItem('wsms_demo_customers', JSON.stringify(fullCustomers));
+    } catch (e) {}
     renderCustomers(allCustomers);
     clearForm();
     openPopup('Success', 'Customer deleted successfully');
@@ -724,6 +745,10 @@ async function saveCustomer() {
     openPopup("Success", `New Customer #${newId} saved successfully!`);
   }
   
+  try {
+    localStorage.setItem('wsms_demo_customers', JSON.stringify(fullCustomers));
+  } catch (e) {}
+
   allCustomers = sortCustomerList(fullCustomers);
   renderCustomers(allCustomers);
   document.getElementById('customerCount').textContent = `(${fullCustomers.length} Total)`;

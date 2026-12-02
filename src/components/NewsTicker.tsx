@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { ExternalLink, ChevronLeft, ChevronRight, Newspaper } from 'lucide-react';
+import { useSiteContent } from '../context/SiteContentContext';
 
 export interface NewsItem {
   title: string;
@@ -41,10 +42,23 @@ interface NewsTickerProps {
 }
 
 export const NewsTicker: React.FC<NewsTickerProps> = ({ className = '' }) => {
-  const [news, setNews] = useState<NewsItem[]>(DEFAULT_NEWS);
+  const { content } = useSiteContent();
+  const configuredNews = content.newsTicker.items;
+  const [news, setNews] = useState<NewsItem[]>(
+    configuredNews && configuredNews.length > 0 ? configuredNews : DEFAULT_NEWS
+  );
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+
+  useEffect(() => {
+    if (configuredNews && configuredNews.length > 0) {
+      setNews(configuredNews);
+      setCurrentIndex(0);
+    } else {
+      setNews(DEFAULT_NEWS);
+    }
+  }, [configuredNews]);
 
   // Fetch live news from WSMS API non-blockingly with cache and 1.2s timeout
   useEffect(() => {
@@ -102,6 +116,7 @@ export const NewsTicker: React.FC<NewsTickerProps> = ({ className = '' }) => {
               // ignore storage limit
             }
           }
+        }
         }
       } catch {
         // Fallback gracefully without blocking

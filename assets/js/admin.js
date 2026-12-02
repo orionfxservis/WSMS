@@ -93,7 +93,7 @@ async function checkSession() {
       localStorage.setItem('wsms_admin_logged_in', 'true');
       localStorage.setItem('wsms_admin_user', JSON.stringify({
         name: 'Super Admin',
-        email: 'admin@wsms.pk',
+        email: 'wsms@orionfx.net',
         role: 'superadmin'
       }));
       return true;
@@ -364,7 +364,7 @@ function updateProfileDropdown() {
   if (!adminProfile) return;
   const name = adminProfile.name || 'Super Admin';
   const dpUrl = adminProfile.dp_url || adminProfile.picture || '../assets/default-user.png';
-  const email = adminProfile.email || 'admin@wsms.pk';
+  const email = adminProfile.email || 'wsms@orionfx.net';
 
   // Update text in DOM
   const nameEls = document.querySelectorAll('#profileName, .profile-menu-trigger span, #profNameDisplay');

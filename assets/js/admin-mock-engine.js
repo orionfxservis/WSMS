@@ -70,7 +70,7 @@
 
     if (!localStorage.getItem('wsms_admin_users')) {
       const initialUsers = [
-        { id: 1, name: "Super Administrator", email: "admin@wsms.pk", role: "superadmin", status: "active", created_on: "2026-01-01" },
+        { id: 1, name: "Super Administrator", email: "wsms@orionfx.net", role: "superadmin", status: "active", created_on: "2026-01-01" },
         { id: 2, name: "Tariq Mahmood", email: "tariq@induswater.pk", role: "supplier", status: "active", created_on: "2026-08-15" },
         { id: 3, name: "Engr. Rashid Khan", email: "rashid@cliftonro.pk", role: "filling_station", status: "active", created_on: "2026-07-10" },
         { id: 4, name: "Bilal Ahmed", email: "bilal@springswater.pk", role: "supplier", status: "active", created_on: "2026-08-20" },
@@ -91,11 +91,11 @@
 
     if (!localStorage.getItem('wsms_admin_audit_logs')) {
       const initialLogs = [
-        { id: "LOG-7701", event: "user_approval", user: "admin@wsms.pk", details: "Approved supplier account: Al-Rehman Mineral Water", ip: "119.160.118.42", timestamp: "2026-10-31 16:45:10" },
-        { id: "LOG-7702", event: "pump_status_toggle", user: "admin@wsms.pk", details: "Changed Clifton Central RO Plant pump status to Operational", ip: "119.160.118.42", timestamp: "2026-10-31 14:20:30" },
-        { id: "LOG-7703", event: "expense_recorded", user: "admin@wsms.pk", details: "Added operational expense: Rs. 14,500 (Vehicle Diesel)", ip: "119.160.118.42", timestamp: "2026-10-30 18:15:00" },
-        { id: "LOG-7704", event: "session_login", user: "admin@wsms.pk", details: "Superadmin root session authenticated via Web Portal", ip: "119.160.118.42", timestamp: "2026-10-30 09:30:15" },
-        { id: "LOG-7705", event: "backup_export", user: "admin@wsms.pk", details: "Generated daily database snapshot and CSV audit export", ip: "119.160.118.42", timestamp: "2026-10-29 23:59:00" }
+        { id: "LOG-7701", event: "user_approval", user: "wsms@orionfx.net", details: "Approved supplier account: Al-Rehman Mineral Water", ip: "119.160.118.42", timestamp: "2026-10-31 16:45:10" },
+        { id: "LOG-7702", event: "pump_status_toggle", user: "wsms@orionfx.net", details: "Changed Clifton Central RO Plant pump status to Operational", ip: "119.160.118.42", timestamp: "2026-10-31 14:20:30" },
+        { id: "LOG-7703", event: "expense_recorded", user: "wsms@orionfx.net", details: "Added operational expense: Rs. 14,500 (Vehicle Diesel)", ip: "119.160.118.42", timestamp: "2026-10-30 18:15:00" },
+        { id: "LOG-7704", event: "session_login", user: "wsms@orionfx.net", details: "Superadmin root session authenticated via Web Portal", ip: "119.160.118.42", timestamp: "2026-10-30 09:30:15" },
+        { id: "LOG-7705", event: "backup_export", user: "wsms@orionfx.net", details: "Generated daily database snapshot and CSV audit export", ip: "119.160.118.42", timestamp: "2026-10-29 23:59:00" }
       ];
       localStorage.setItem('wsms_admin_audit_logs', JSON.stringify(initialLogs));
     }
@@ -146,7 +146,7 @@
 
     // 0. Login, Logout & Reset
     if (url.includes('login.php')) {
-      const email = (body && body.email) ? body.email : 'admin@wsms.pk';
+      const email = (body && body.email) ? body.email : 'wsms@orionfx.net';
       localStorage.setItem('wsms_admin_logged_in', 'true');
       localStorage.setItem('wsms_admin_user', JSON.stringify({
         name: 'Super Admin',
@@ -168,7 +168,7 @@
 
     // 1. Session check
     if (url.includes('check-session.php')) {
-      return createJsonResponse({ valid: true, user: { name: 'Super Admin', email: 'admin@wsms.pk', role: 'superadmin' } });
+      return createJsonResponse({ valid: true, user: { name: 'Super Admin', email: 'wsms@orionfx.net', role: 'superadmin' } });
     }
 
     // 2. Notifications
@@ -363,7 +363,7 @@
     if (url.includes('profile.php')) {
       let user = JSON.parse(localStorage.getItem('wsms_admin_user') || 'null') || {
         name: 'Super Admin',
-        email: 'admin@wsms.pk',
+        email: 'wsms@orionfx.net',
         role: 'superadmin',
         dp_url: '../assets/default-user.png'
       };

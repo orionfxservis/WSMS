@@ -58,7 +58,7 @@
               </div>
               <div style="overflow: hidden;">
                 <div class="profile-name" id="profileName" style="font-size: 13px; font-weight: 700; color: #ffffff;">Super Admin</div>
-                <div class="profile-email" id="profileEmail" style="font-size: 11px; color: #9aa3ad; text-overflow: ellipsis; overflow: hidden; white-space: nowrap;">admin@wsms.pk</div>
+                <div class="profile-email" id="profileEmail" style="font-size: 11px; color: #9aa3ad; text-overflow: ellipsis; overflow: hidden; white-space: nowrap;">wsms@orionfx.net</div>
               </div>
             </div>
             <div class="profile-dropdown-menu" style="padding: 6px 0;">
@@ -129,7 +129,7 @@
             <div style="display:flex;flex-direction:column;gap:14px;font-size:14px;">
               <div style="display:flex;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,0.05);padding-bottom:8px;">
                 <span style="color:var(--muted);">Email:</span>
-                <strong style="color:var(--text);" id="profEmailDisplay">admin@wsms.pk</strong>
+                <strong style="color:var(--text);" id="profEmailDisplay">wsms@orionfx.net</strong>
               </div>
               <div style="display:flex;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,0.05);padding-bottom:8px;">
                 <span style="color:var(--muted);">Role:</span>
@@ -203,7 +203,7 @@
     function loadProfileInfo() {
       const user = JSON.parse(localStorage.getItem('wsms_admin_user') || '{}');
       const name = user.name || 'Super Admin';
-      const email = user.email || 'admin@wsms.pk';
+      const email = user.email || 'wsms@orionfx.net';
       const pic = user.dp_url || user.picture || '../assets/default-user.png';
       
       const pName = document.getElementById('profileName');

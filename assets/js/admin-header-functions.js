@@ -115,7 +115,7 @@ function syncAllProfileAvatars(explicitPic) {
     const user = JSON.parse(localStorage.getItem('wsms_admin_user') || '{}');
     const pic = explicitPic || user.dp_url || user.picture || defaultPic;
     const name = user.name || 'Super Admin';
-    const email = user.email || 'admin@wsms.pk';
+    const email = user.email || 'wsms@orionfx.net';
 
     // 1. Update all avatar images
     const imgs = document.querySelectorAll('.profile-menu-trigger img, .profile-dropdown-header img, #profAvatarDisplay, #adminProfileAvatar');

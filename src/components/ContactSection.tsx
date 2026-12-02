@@ -10,10 +10,12 @@ import {
   Building2,
   MessageSquare,
   ShieldCheck,
-  Sparkles,
 } from 'lucide-react';
+import { useSiteContent } from '../context/SiteContentContext';
 
 export const ContactSection: React.FC = () => {
+  const { content } = useSiteContent();
+  const { contactSection } = content;
   const [formData, setFormData] = useState({
     fullName: '',
     businessName: '',
@@ -46,22 +48,22 @@ export const ContactSection: React.FC = () => {
             <div className="space-y-3">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 text-[#0077cc] text-xs font-bold tracking-wide uppercase border border-blue-200">
                 <Mail className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Contact WSMS</span>
+                <span>{contactSection.badge}</span>
               </div>
 
               <h2
                 id="contact-heading"
                 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#222222] tracking-tight"
               >
-                Contact WSMS
+                {contactSection.heading}
               </h2>
 
               <p className="text-base sm:text-lg font-bold text-[#0077cc] leading-snug">
-                Let&apos;s discuss your water supply business needs.
+                {contactSection.subheading}
               </p>
 
               <p className="text-sm sm:text-base text-[#666666] leading-relaxed">
-                Contact Orion Fx for product information, demonstrations, technical support, or subscription enquiries.
+                {contactSection.description}
               </p>
             </div>
 
@@ -77,13 +79,13 @@ export const ContactSection: React.FC = () => {
                     Mobile / WhatsApp Helpline
                   </h4>
                   <a
-                    href="tel:+923082135367"
+                    href={contactSection.phoneHref || `tel:${contactSection.phone.replace(/[^+\d]/g, '')}`}
                     className="text-sm font-bold text-[#222222] hover:text-[#0077cc] transition-colors"
                   >
-                    +92 (308) 213-5367
+                    {contactSection.phone}
                   </a>
                   <span className="text-[11px] text-slate-400 block mt-0.5">
-                    Direct assistance for Pakistani mineral water plants & distributors
+                    {contactSection.phoneNote}
                   </span>
                 </div>
               </div>
@@ -98,13 +100,13 @@ export const ContactSection: React.FC = () => {
                     Official Email Support
                   </h4>
                   <a
-                    href="mailto:info@orionfx.net"
+                    href={`mailto:${contactSection.email}`}
                     className="text-sm font-bold text-[#222222] hover:text-[#0077cc] transition-colors"
                   >
-                    info@orionfx.net
+                    {contactSection.email}
                   </a>
                   <span className="text-[11px] text-slate-400 block mt-0.5">
-                    Responses typically within 2 business hours
+                    {contactSection.emailNote}
                   </span>
                 </div>
               </div>
@@ -119,11 +121,11 @@ export const ContactSection: React.FC = () => {
                     Orion Fx Headquarters
                   </h4>
                   <p className="text-sm font-semibold text-[#222222] m-0">
-                    Shahrah-e-Faisal, Karachi, Sindh, Pakistan
+                    {contactSection.address}
                   </p>
                   <span className="text-[11px] text-slate-400 block mt-0.5 flex items-center gap-1.5">
                     <Clock className="w-3 h-3 text-slate-400" />
-                    Mon – Sat: 9:00 AM – 7:00 PM (PKT)
+                    {contactSection.hours}
                   </span>
                 </div>
               </div>
@@ -132,9 +134,7 @@ export const ContactSection: React.FC = () => {
             {/* Trust Callout */}
             <div className="p-4 rounded-xl bg-gradient-to-r from-blue-50 to-sky-50 border border-blue-200/70 text-xs text-slate-700 flex items-center gap-3">
               <ShieldCheck className="w-6 h-6 text-[#0077cc] shrink-0" />
-              <span>
-                <strong>100% Privacy & Enterprise Engineering:</strong> All enquiries are handled confidentially by certified Orion Fx deployment specialists.
-              </span>
+              <span>{contactSection.trustBanner}</span>
             </div>
           </div>
 
@@ -143,10 +143,10 @@ export const ContactSection: React.FC = () => {
             <div className="bg-white rounded-2xl border border-[#e2e8f0] p-6 sm:p-8 shadow-[0_4px_24px_rgba(0,119,204,0.06)]">
               <div className="mb-5 pb-3 border-b border-slate-100">
                 <h3 className="text-lg sm:text-xl font-bold text-[#222222]">
-                  Send an Enquiry WSMS
+                  {contactSection.formHeading}
                 </h3>
                 <p className="text-xs sm:text-sm text-[#666666] mt-1">
-                  Please fill in your details below. Our technical team will review your requirements.
+                  {contactSection.formSubtitle}
                 </p>
               </div>
 
@@ -314,13 +314,13 @@ export const ContactSection: React.FC = () => {
                     style={{ height: '36px', minHeight: '36px', maxHeight: '36px', backgroundColor: '#0077cc', color: '#ffffff', fontSize: '13px', fontWeight: 700, borderRadius: '6px', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', padding: '0 20px' }}
                   >
                     <Send className="w-4 h-4" />
-                    <span>Send Enquiry</span>
+                    <span>{contactSection.submitLabel}</span>
                   </button>
 
                   {/* Form preview only disclaimer note */}
                   <p className="text-xs text-slate-500 italic mt-2.5 flex items-center gap-1.5">
                     <AlertCircle className="w-3.5 h-3.5 text-amber-500 shrink-0" />
-                    <span>Form preview only — submission is not connected yet.</span>
+                    <span>{contactSection.formDisclaimer}</span>
                   </p>
                 </div>
               </form>

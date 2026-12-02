@@ -1,17 +1,27 @@
-import React, { useState } from 'react';
-import { Calculator, MapPin, CheckCircle2, TrendingUp, DollarSign, Droplet, ArrowRight, ShieldCheck } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { Calculator } from 'lucide-react';
+import { useSiteContent } from '../context/SiteContentContext';
 
 export const LiveWorkflowDemo: React.FC = () => {
-  const [dailyCanDemand, setDailyCanDemand] = useState<number>(350);
-  const [canPricePKR, setCanPricePKR] = useState<number>(200);
-  const [emptyReturnRate, setEmptyReturnRate] = useState<number>(96);
+  const { content } = useSiteContent();
+  const { demoSection } = content;
+
+  const [dailyCanDemand, setDailyCanDemand] = useState<number>(demoSection.defaultDailyDemand);
+  const [canPricePKR, setCanPricePKR] = useState<number>(demoSection.defaultPricePKR);
+  const [emptyReturnRate, setEmptyReturnRate] = useState<number>(demoSection.defaultReturnRate);
   const [activeTab, setActiveTab] = useState<'calculator' | 'workflow'>('calculator');
+
+  useEffect(() => {
+    setDailyCanDemand(demoSection.defaultDailyDemand);
+    setCanPricePKR(demoSection.defaultPricePKR);
+    setEmptyReturnRate(demoSection.defaultReturnRate);
+  }, [demoSection.defaultDailyDemand, demoSection.defaultPricePKR, demoSection.defaultReturnRate]);
 
   // Computed metrics
   const dailyRevenue = dailyCanDemand * canPricePKR;
   const monthlyRevenue = dailyRevenue * 30;
   const lostCanRiskReduction = Math.round(dailyCanDemand * 30 * (1 - emptyReturnRate / 100));
-  const estimatedSavings = lostCanRiskReduction * 850; // cost of replacing a 19L polycarbonate bottle in PKR
+  const estimatedSavings = lostCanRiskReduction * (demoSection.bottleReplacementCostPKR || 850);
 
   return (
     <section
@@ -23,18 +33,18 @@ export const LiveWorkflowDemo: React.FC = () => {
         <div className="text-center max-w-3xl mx-auto mb-10 space-y-3">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-[#0077cc] text-xs font-bold uppercase tracking-wider">
             <Calculator className="w-3.5 h-3.5" />
-            <span>Interactive ROI & Supply Calculator</span>
+            <span>{demoSection.badge}</span>
           </div>
 
           <h2
             id="demo-heading"
             className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-[#222222]"
           >
-            Calculate ROI & See How WSMS Eliminates Can Loss
+            {demoSection.heading}
           </h2>
 
           <p className="text-[#666666] text-sm sm:text-base">
-            Water suppliers in Sindh lose up to 15% of their reusable polycarbonate bottles annually due to manual ledger errors. WSMS completely automates can tracking.
+            {demoSection.description}
           </p>
         </div>
 
@@ -182,35 +192,29 @@ export const LiveWorkflowDemo: React.FC = () => {
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="p-6 bg-white border border-[#eef2f7] rounded-[10px] space-y-3 shadow-[0_2px_10px_rgba(0,0,0,0.06)]">
-              <div className="w-10 h-10 rounded-lg bg-blue-50 text-[#0077cc] flex items-center justify-center font-bold text-base border border-blue-200">
-                1
-              </div>
-              <h4 className="text-lg font-bold text-[#222222]">Filling & Barcode Seal</h4>
-              <p className="text-xs text-[#666666] leading-relaxed">
-                Bottles are filled from the RO permeate line, sanitized, capped, and assigned to the morning truck manifest in under 5 minutes.
-              </p>
-            </div>
-
-            <div className="p-6 bg-white border border-[#eef2f7] rounded-[10px] space-y-3 shadow-[0_2px_10px_rgba(0,0,0,0.06)]">
-              <div className="w-10 h-10 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center font-bold text-base border border-emerald-200">
-                2
-              </div>
-              <h4 className="text-lg font-bold text-[#222222]">Field Labour Handshake</h4>
-              <p className="text-xs text-[#666666] leading-relaxed">
-                Drivers tap on their mobile phone to log delivery. Number of delivered cans and returned empty cans are balanced in real time.
-              </p>
-            </div>
-
-            <div className="p-6 bg-white border border-[#eef2f7] rounded-[10px] space-y-3 shadow-[0_2px_10px_rgba(0,0,0,0.06)]">
-              <div className="w-10 h-10 rounded-lg bg-purple-50 text-purple-700 flex items-center justify-center font-bold text-base border border-purple-200">
-                3
-              </div>
-              <h4 className="text-lg font-bold text-[#222222]">Automated Reconciliation</h4>
-              <p className="text-xs text-[#666666] leading-relaxed">
-                End-of-day truck returns match the central depot stock with zero manual paper discrepancy or disputed customer can counts.
-              </p>
-            </div>
+            {demoSection.steps.map((step, idx) => {
+              const badgeStyles = [
+                'bg-blue-50 text-[#0077cc] border-blue-200',
+                'bg-emerald-50 text-emerald-700 border-emerald-200',
+                'bg-purple-50 text-purple-700 border-purple-200',
+              ];
+              return (
+                <div
+                  key={idx}
+                  className="p-6 bg-white border border-[#eef2f7] rounded-[10px] space-y-3 shadow-[0_2px_10px_rgba(0,0,0,0.06)]"
+                >
+                  <div
+                    className={`w-10 h-10 rounded-lg flex items-center justify-center font-bold text-base border ${
+                      badgeStyles[idx % badgeStyles.length]
+                    }`}
+                  >
+                    {step.stepNumber}
+                  </div>
+                  <h4 className="text-lg font-bold text-[#222222]">{step.title}</h4>
+                  <p className="text-xs text-[#666666] leading-relaxed">{step.description}</p>
+                </div>
+              );
+            })}
           </div>
         )}
       </div>

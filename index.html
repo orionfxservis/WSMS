@@ -27,9 +27,7 @@
       })();
     </script>
     
-    <!-- Static compiled stylesheet for WSMS Sample 03 React App -->
-    <link rel="stylesheet" href="./assets/app.css" />
-      <!-- Canonical URL to primary domain -->
+    <!-- Canonical URL to primary domain -->
     <link rel="canonical" href="https://orionfxservis.github.io/WSMS/" />
 
     <!-- Schema.org SoftwareApplication Structured Data -->
@@ -395,72 +393,13 @@
               <a href="./pages/privacy.html" class="hover:text-white transition-colors text-inherit no-underline">Privacy Policy</a>
               <a href="./pages/cookies.html" class="hover:text-white transition-colors text-inherit no-underline">Cookie Policy</a>
               <a href="./pages/dashboard.html" class="hover:text-white transition-colors text-inherit no-underline">Portal Login</a>
-              <a href="./admin/index.html" class="text-sky-400 hover:text-white transition-colors no-underline font-semibold">Super Admin</a>
+              <a href="./super.html" class="text-sky-400 hover:text-white transition-colors no-underline font-semibold">Super Portal</a>
             </div>
           </div>
         </footer>
       </div>
     </div>
 
-    <!-- Production Standalone React Bundle (Zero NPM Required, Works seamlessly on https://, http:// and file://) -->
-    <script defer src="./assets/app.js"></script>
-
-    <!-- Universal failsafe loader: guarantees mounting across GitHub Pages, subfolders, local files, or slow networks -->
-    <script>
-      (function() {
-        function getBase() {
-          var href = window.location.href.split('#')[0].split('?')[0];
-          if (!href.endsWith('/')) {
-            var lastSlash = href.lastIndexOf('/');
-            if (lastSlash !== -1 && href.substring(lastSlash).includes('.')) {
-              href = href.substring(0, lastSlash + 1);
-            } else {
-              href = href + '/';
-            }
-          }
-          return href;
-        }
-
-        function checkAndMount() {
-          var root = document.getElementById('root');
-          var loader = document.getElementById('wsms-boot-loader');
-          // If loader is still in DOM, React hasn't replaced #root yet
-          if (loader || (root && (!root.firstElementChild || root.children.length === 0))) {
-            console.warn('[WSMS] Primary bundle not yet rendered, activating secondary runner...');
-            var base = getBase();
-            var fallbackScript = document.createElement('script');
-            fallbackScript.src = base + 'assets/app.js?v=' + Date.now();
-            fallbackScript.onerror = function() {
-              var alt = document.createElement('script');
-              alt.src = './assets/app.js';
-              document.body.appendChild(alt);
-            };
-            document.body.appendChild(fallbackScript);
-          }
-        }
-
-        if (document.readyState === 'loading') {
-          document.addEventListener('DOMContentLoaded', function() {
-            setTimeout(checkAndMount, 350);
-          });
-        } else {
-          setTimeout(checkAndMount, 350);
-        }
-
-        // Helpful diagnostics in case of network or script error
-        window.addEventListener('error', function(e) {
-          var loader = document.getElementById('wsms-boot-loader');
-          if (loader) {
-            loader.innerHTML = '<div style="background:#fee2e2;border:1px solid #ef4444;border-radius:10px;padding:20px;max-width:540px;color:#991b1b;font-size:13px;text-align:left;box-shadow:0 4px 12px rgba(0,0,0,0.08);">' +
-              '<strong style="font-size:15px;display:block;margin-bottom:8px;color:#b91c1c;">⚠️ Script Loading Notice</strong>' +
-              '<p style="margin:0 0 10px 0;line-height:1.5;">' + (e.message || 'The application script is still loading or was interrupted by browser security policy.') + '</p>' +
-              '<div style="display:flex;gap:12px;margin-top:14px;flex-wrap:wrap;">' +
-              '<a href="./pages/dashboard.html" style="background:#0077cc;color:#ffffff;padding:8px 16px;border-radius:6px;text-decoration:none;font-weight:600;font-size:12px;">Open WSMS Dashboard Directly</a>' +
-              '<a href="javascript:location.reload()" style="background:#ffffff;color:#333333;border:1px solid #cccccc;padding:8px 16px;border-radius:6px;text-decoration:none;font-weight:600;font-size:12px;">Reload Page</a>' +
-              '</div></div>';
-          }
-        });
-      })();
-    </script>
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
